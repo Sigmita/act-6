@@ -1,0 +1,48 @@
+<!-- app_Netflix/templates/suscripcion/actualizar_suscripcion.html -->
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <div class="card shadow-sm p-4">
+                <h2 class="mb-4 text-center text-primary">Actualizar Suscripción</h2>
+                <form method="post" action="{% url 'realizar_actualizacion_suscripcion' suscripcion.id_suscripcion %}">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label for="usuario" class="form-label">Usuario:</label>
+                        <select class="form-select" id="usuario" name="usuario" required>
+                            <option value="">Seleccione un Usuario</option>
+                            {% for usuario in usuarios %}
+                                <option value="{{ usuario.id_usuario }}" {% if usuario == suscripcion.usuario %}selected{% endif %}>
+                                    {{ usuario.nombre }} {{ usuario.apellido }}
+                                </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="fecha_inicio" class="form-label">Fecha de Inicio:</label>
+                        <input type="date" class="form-control" id="fecha_inicio" name="fecha_inicio" value="{{ suscripcion.fecha_inicio|date:'Y-m-d' }}" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="fecha_fin" class="form-label">Fecha de Fin:</label>
+                        <input type="date" class="form-control" id="fecha_fin" name="fecha_fin" value="{{ suscripcion.fecha_fin|date:'Y-m-d' }}" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="metodo_pago" class="form-label">Método de Pago:</label>
+                        <input type="text" class="form-control" id="metodo_pago" name="metodo_pago" value="{{ suscripcion.metodo_pago }}" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="costo_mensual" class="form-label">Costo Mensual:</label>
+                        <input type="number" step="0.01" class="form-control" id="costo_mensual" name="costo_mensual" value="{{ suscripcion.costo_mensual }}" required>
+                    </div>
+                    <div class="d-grid gap-2 mt-4">
+                        <button type="submit" class="btn btn-primary btn-lg">Guardar Cambios</button>
+                        <a href="{% url 'ver_suscripciones' %}" class="btn btn-outline-secondary btn-lg">Cancelar</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

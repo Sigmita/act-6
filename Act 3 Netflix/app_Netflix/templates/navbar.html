@@ -1,0 +1,66 @@
+<!-- app_Netflix/templates/navbar.html -->
+<nav class="navbar navbar-expand-lg navbar-light">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="{% url 'inicio_netflix' %}">
+            <i class="bi bi-display-fill me-2"></i>Sistema de Administración Netflix
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown" aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNavDropdown">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item">
+                    <a class="nav-link active" aria-current="page" href="{% url 'inicio_netflix' %}">
+                        <i class="bi bi-house-door-fill me-1"></i>Inicio
+                    </a>
+                </li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="navbarUsuariosDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        <i class="bi bi-people-fill me-1"></i>Usuarios
+                    </a>
+                    <ul class="dropdown-menu" aria-labelledby="navbarUsuariosDropdown">
+                        <li><a class="dropdown-item" href="{% url 'agregar_usuario' %}">Agregar Usuario</a></li>
+                        <li><a class="dropdown-item" href="{% url 'ver_usuarios' %}">Ver Usuarios</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="navbarPeliculasDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        <i class="bi bi-film me-1"></i>Películas
+                    </a>
+                    <ul class="dropdown-menu" aria-labelledby="navbarPeliculasDropdown">
+                        <li><a class="dropdown-item" href="{% url 'agregar_pelicula' %}">Agregar Película</a></li>
+                        <li><a class="dropdown-item" href="{% url 'ver_peliculas' %}">Ver Películas</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="navbarListasDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        <i class="bi bi-list-stars me-1"></i>Listas de Favoritos
+                    </a>
+                    <ul class="dropdown-menu" aria-labelledby="navbarListasDropdown">
+                        <li><a class="dropdown-item" href="{% url 'agregar_lista_favoritos' %}">Agregar a Lista</a></li>
+                        <li><a class="dropdown-item" href="{% url 'ver_listas_favoritos' %}">Ver Listas</a></li>
+                    </ul>
+                </li>
+                {# NUEVAS OPCIONES DE NAVEGACIÓN #}
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="navbarSuscripcionesDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        <i class="bi bi-credit-card-fill me-1"></i>Suscripciones
+                    </a>
+                    <ul class="dropdown-menu" aria-labelledby="navbarSuscripcionesDropdown">
+                        <li><a class="dropdown-item" href="{% url 'agregar_suscripcion' %}">Agregar Suscripción</a></li>
+                        <li><a class="dropdown-item" href="{% url 'ver_suscripciones' %}">Ver Suscripciones</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="navbarVisualizacionesDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        <i class="bi bi-eye-fill me-1"></i>Visualizaciones
+                    </a>
+                    <ul class="dropdown-menu" aria-labelledby="navbarVisualizacionesDropdown">
+                        <li><a class="dropdown-item" href="{% url 'agregar_visualizacion' %}">Agregar Visualización</a></li>
+                        <li><a class="dropdown-item" href="{% url 'ver_visualizaciones' %}">Ver Visualizaciones</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>

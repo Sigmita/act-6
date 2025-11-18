@@ -1,0 +1,56 @@
+<!-- app_Netflix/templates/suscripcion/ver_suscripciones.html -->
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container my-5">
+    <h2 class="mb-4 text-center text-primary">Gestión de Suscripciones</h2>
+
+    <div class="text-end mb-3">
+        <a href="{% url 'agregar_suscripcion' %}" class="btn btn-success">
+            <i class="bi bi-plus-circle-fill me-2"></i>Agregar Nueva Suscripción
+        </a>
+    </div>
+
+    {% if suscripciones %}
+    <div class="table-responsive">
+        <table class="table table-hover table-striped shadow-sm">
+            <thead class="table-primary">
+                <tr>
+                    <th scope="col">ID Suscripción</th>
+                    <th scope="col">Usuario</th>
+                    <th scope="col">Fecha Inicio</th>
+                    <th scope="col">Fecha Fin</th>
+                    <th scope="col">Método Pago</th>
+                    <th scope="col">Costo Mensual</th>
+                    <th scope="col" class="text-center">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for suscripcion in suscripciones %}
+                <tr>
+                    <td>{{ suscripcion.id_suscripcion }}</td>
+                    <td>{{ suscripcion.usuario.nombre }} {{ suscripcion.usuario.apellido }}</td>
+                    <td>{{ suscripcion.fecha_inicio|date:"d M Y" }}</td>
+                    <td>{{ suscripcion.fecha_fin|date:"d M Y" }}</td>
+                    <td>{{ suscripcion.metodo_pago }}</td>
+                    <td>${{ suscripcion.costo_mensual }}</td>
+                    <td class="text-center">
+                        <a href="{% url 'actualizar_suscripcion' suscripcion.id_suscripcion %}" class="btn btn-info btn-sm me-2" title="Editar">
+                            <i class="bi bi-pencil-square"></i>
+                        </a>
+                        <a href="{% url 'borrar_suscripcion' suscripcion.id_suscripcion %}" class="btn btn-danger btn-sm" title="Eliminar">
+                            <i class="bi bi-trash-fill"></i>
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="alert alert-info text-center mt-5" role="alert">
+        No hay suscripciones registradas.
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

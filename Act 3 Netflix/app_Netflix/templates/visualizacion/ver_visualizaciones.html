@@ -1,0 +1,56 @@
+<!-- app_Netflix/templates/visualizacion/ver_visualizaciones.html -->
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container my-5">
+    <h2 class="mb-4 text-center text-primary">Gestión de Visualizaciones</h2>
+
+    <div class="text-end mb-3">
+        <a href="{% url 'agregar_visualizacion' %}" class="btn btn-success">
+            <i class="bi bi-plus-circle-fill me-2"></i>Registrar Nueva Visualización
+        </a>
+    </div>
+
+    {% if visualizaciones %}
+    <div class="table-responsive">
+        <table class="table table-hover table-striped shadow-sm">
+            <thead class="table-primary">
+                <tr>
+                    <th scope="col">ID Visualización</th>
+                    <th scope="col">Usuario</th>
+                    <th scope="col">Película</th>
+                    <th scope="col">Tipo Contenido</th>
+                    <th scope="col">Fecha Visualización</th>
+                    <th scope="col">Progreso (%)</th>
+                    <th scope="col" class="text-center">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for visualizacion in visualizaciones %}
+                <tr>
+                    <td>{{ visualizacion.id_visualizacion }}</td>
+                    <td>{{ visualizacion.usuario.nombre }} {{ visualizacion.usuario.apellido }}</td>
+                    <td>{{ visualizacion.pelicula.titulo }}</td>
+                    <td>{{ visualizacion.tipo_contenido }}</td>
+                    <td>{{ visualizacion.fecha_visualizacion|date:"d M Y H:i" }}</td>
+                    <td>{{ visualizacion.progreso_porcentaje }}</td>
+                    <td class="text-center">
+                        <a href="{% url 'actualizar_visualizacion' visualizacion.id_visualizacion %}" class="btn btn-info btn-sm me-2" title="Editar">
+                            <i class="bi bi-pencil-square"></i>
+                        </a>
+                        <a href="{% url 'borrar_visualizacion' visualizacion.id_visualizacion %}" class="btn btn-danger btn-sm" title="Eliminar">
+                            <i class="bi bi-trash-fill"></i>
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="alert alert-info text-center mt-5" role="alert">
+        No hay visualizaciones registradas.
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
